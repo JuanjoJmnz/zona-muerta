@@ -33,7 +33,10 @@ const finalPost = {
   gameVerdict: frontmatter?.gameVerdict || "",
 
   leyendaHeader: frontmatter?.leyendaHeader || "",
+  leyendaTitle:
+    frontmatter?.leyendaTitle || "Leyendas — distribución geográfica",
   leyendaRegions: frontmatter?.leyendaRegions || [], // Array de regiones [{dot: 'dot-high', name: '...', variant: '...'}]
+  leyendaLegend: frontmatter?.leyendaLegend || [],
 
   folkHeader: frontmatter?.folkHeader || "",
   folkRows: frontmatter?.folkRows || [], // Array de variantes [{region: '...', name: '...', diff: '...'}]
@@ -43,6 +46,24 @@ const finalPost = {
   mediaQuote: frontmatter?.mediaQuote || "",
   mediaQuoteSrc: frontmatter?.mediaQuoteSrc || "",
 };
+
+const hasUrbexCoordinates = Boolean(finalPost.coordinates.trim());
+const hasUrbexVisit = Boolean(finalPost.urbexVisit.trim());
+const hasUrbexEquipment = Boolean(finalPost.urbexEquipment.trim());
+const hasGameDeveloper = Boolean(finalPost.gameDeveloper.trim());
+const hasGameYear = Boolean(finalPost.gameYear.trim());
+const hasGameVerdict = Boolean(finalPost.gameVerdict.trim());
+const hasMediaBadge = Boolean(finalPost.mediaBadge.trim());
+const hasMediaTimeline = finalPost.mediaTimeline.length > 0;
+const hasMediaQuote = Boolean(finalPost.mediaQuote.trim());
+const hasMediaQuoteSrc = Boolean(finalPost.mediaQuoteSrc.trim());
+
+const urbexFieldCount = [
+  hasUrbexCoordinates,
+  hasUrbexVisit,
+  finalPost.urbexRiskPips > 0,
+  hasUrbexEquipment,
+].filter(Boolean).length;
 
 const postsGlob = import.meta.glob("../pages/posts/*.md", { eager: true });
 const allPosts = Object.values(postsGlob).map((post: any) => ({
@@ -254,7 +275,7 @@ const { pathname } = Astro.url;
                     <span>{finalPost.duration} lectura</span>
                   </>
                 )}
-                {finalPost.coordinates && (
+                {finalPost.coordinates.trim() && (
                   <>
                     <span>·</span>
                     <span style="font-family: var(--font-mono, monospace); letter-spacing: 0.05em;">
@@ -315,40 +336,52 @@ const { pathname } = Astro.url;
                         ● {finalPost.urbexStatusTxt}
                       </span>
                     </div>
-                    <div class="urbex-grid">
-                      <div class="urbex-field">
-                        <div class="urbex-field-label">Coordenadas</div>
-                        <div class="urbex-field-val">
-                          {finalPost.coordinates || "No registradas"}
-                        </div>
-                      </div>
-                      <div class="urbex-field">
-                        <div class="urbex-field-label">
-                          Última visita documentada
-                        </div>
-                        <div class="urbex-field-val">
-                          {finalPost.urbexVisit}
-                        </div>
-                      </div>
-                      <div class="urbex-field">
-                        <div class="urbex-field-label">Nivel de riesgo</div>
-                        <div class="urbex-field-val">
-                          <div class="risk-bar">
-                            {[1, 2, 3, 4, 5].map((num) => (
-                              <div
-                                class={`risk-pip ${num <= finalPost.urbexRiskPips ? "pip-on" : "pip-off"}`}
-                              />
-                            ))}
+                    {urbexFieldCount > 0 && (
+                      <div class="urbex-grid">
+                        {hasUrbexCoordinates && (
+                          <div class="urbex-field">
+                            <div class="urbex-field-label">Coordenadas</div>
+                            <div class="urbex-field-val">
+                              {finalPost.coordinates}
+                            </div>
                           </div>
-                        </div>
+                        )}
+                        {hasUrbexVisit && (
+                          <div class="urbex-field">
+                            <div class="urbex-field-label">
+                              Última visita documentada
+                            </div>
+                            <div class="urbex-field-val">
+                              {finalPost.urbexVisit}
+                            </div>
+                          </div>
+                        )}
+                        {finalPost.urbexRiskPips > 0 && (
+                          <div class="urbex-field">
+                            <div class="urbex-field-label">Nivel de riesgo</div>
+                            <div class="urbex-field-val">
+                              <div class="risk-bar">
+                                {[1, 2, 3, 4, 5].map((num) => (
+                                  <div
+                                    class={`risk-pip ${num <= finalPost.urbexRiskPips ? "pip-on" : "pip-off"}`}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                        {hasUrbexEquipment && (
+                          <div class="urbex-field">
+                            <div class="urbex-field-label">
+                              Equipo recomendado
+                            </div>
+                            <div class="urbex-field-val">
+                              {finalPost.urbexEquipment}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                      <div class="urbex-field">
-                        <div class="urbex-field-label">Equipo recomendado</div>
-                        <div class="urbex-field-val">
-                          {finalPost.urbexEquipment}
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               )
@@ -404,9 +437,13 @@ const { pathname } = Astro.url;
                     <div class="game-card">
                       <div class="game-card-header">
                         <span class="game-card-title">{finalPost.title}</span>
-                        <span class="game-card-year">
-                          {finalPost.gameDeveloper} · {finalPost.gameYear}
-                        </span>
+                        {(hasGameDeveloper || hasGameYear) && (
+                          <span class="game-card-year">
+                            {hasGameDeveloper && finalPost.gameDeveloper}
+                            {hasGameDeveloper && hasGameYear && " · "}
+                            {hasGameYear && finalPost.gameYear}
+                          </span>
+                        )}
                       </div>
                       <div class="game-metrics">
                         {finalPost.gameMetrics.map((m: any) => (
@@ -422,7 +459,7 @@ const { pathname } = Astro.url;
                           </div>
                         ))}
                       </div>
-                      {finalPost.gameVerdict && (
+                      {hasGameVerdict && (
                         <div class="game-verdict">{finalPost.gameVerdict}</div>
                       )}
                     </div>
@@ -436,7 +473,7 @@ const { pathname } = Astro.url;
                 finalPost.leyendaRegions.length > 0 && (
                   <div class="cat-brief-block">
                     <div class="cat-label">
-                      Leyendas — distribución geográfica
+                      {finalPost.leyendaTitle}
                     </div>
                     <div class="leyenda-geo">
                       <div class="leyenda-geo-header">
@@ -451,17 +488,15 @@ const { pathname } = Astro.url;
                           </div>
                         ))}
                       </div>
-                      <div class="leyenda-geo-footer">
-                        <div class="geo-legend-item">
-                          <div class="region-dot dot-high" /> Presencia fuerte
+                      {finalPost.leyendaLegend.length > 0 && (
+                        <div class="leyenda-geo-footer">
+                          {finalPost.leyendaLegend.map((item: any) => (
+                            <div class="geo-legend-item">
+                              <div class={`region-dot ${item.dot}`} /> {item.label}
+                            </div>
+                          ))}
                         </div>
-                        <div class="geo-legend-item">
-                          <div class="region-dot dot-mid" /> Presencia moderada
-                        </div>
-                        <div class="geo-legend-item">
-                          <div class="region-dot dot-low" /> Registros aislados
-                        </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                 )
@@ -498,35 +533,41 @@ const { pathname } = Astro.url;
 
             {
               finalPost.category === "Media" &&
-                finalPost.mediaTimeline &&
-                finalPost.mediaTimeline.length > 0 && (
+                (hasMediaBadge || hasMediaTimeline || hasMediaQuote) && (
                   <div class="cat-brief-block">
-                    <div class="cat-label">
-                      Media — ficha con línea temporal
-                    </div>{" "}
-                    <br />
+                    {hasMediaTimeline && (
+                      <>
+                        <div class="cat-label">
+                          Media — ficha con línea temporal
+                        </div>{" "}
+                        <br />
+                      </>
+                    )}
                     <div class="media-card">
-                      <div class="media-card-header">
-                        <span class="media-type-badge">
-                          {finalPost.mediaBadge || "Registro"}
-                        </span>
-                        <span class="media-title-small"> </span>
-                      </div>
-                      <div class="media-timeline">
-                        {finalPost.mediaTimeline.map((item: any) => (
-                          <div class="timeline-item">
-                            <span class="timeline-time">{item.time}</span>
-                            <div
-                              class={`timeline-dot ${item.active ? "active" : ""}`}
-                            />
-                            <span class="timeline-text">{item.text}</span>
-                          </div>
-                        ))}
-                      </div>
-                      {finalPost.mediaQuote && (
+                      {hasMediaBadge && (
+                        <div class="media-card-header">
+                          <span class="media-type-badge">
+                            {finalPost.mediaBadge}
+                          </span>
+                        </div>
+                      )}
+                      {hasMediaTimeline && (
+                        <div class="media-timeline">
+                          {finalPost.mediaTimeline.map((item: any) => (
+                            <div class="timeline-item">
+                              <span class="timeline-time">{item.time}</span>
+                              <div
+                                class={`timeline-dot ${item.active ? "active" : ""}`}
+                              />
+                              <span class="timeline-text">{item.text}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {hasMediaQuote && (
                         <div class="media-quote">
                           "{finalPost.mediaQuote}"
-                          {finalPost.mediaQuoteSrc && (
+                          {hasMediaQuoteSrc && (
                             <span class="media-quote-src">
                               — {finalPost.mediaQuoteSrc}
                             </span>

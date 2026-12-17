@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/PostLayout.astro
-title: "El Hombre Pez de Liérganes: El Expediente del Caso que Investigó la Ilustración"
+title: "El Hombre Pez de Liérganes: la leyenda que examinó Feijoo"
 slug: "hombre-pez-lierganes"
 date: "2026-07-07"
 category: "Leyendas"
@@ -8,73 +8,86 @@ catClass: "cat-leyenda"
 imgClass: "img-leyenda"
 thumbImg: "/img/thumbs/hombre-pez-lierganes.jpg"
 coverImg: "/img/covers/hombre-pez-lierganes.jpg"
-duration: "7 min"
-excerpt: "En 1674 un joven de Cantabria se sumergió en el río Miera y desapareció. Años después reapareció en la bahía de Cádiz, convertido en algo que ya no era del todo humano. Este es el único caso de metamorfosis paranormal investigado por un ilustrado racionalista del siglo XVIII."
+duration: "6 min"
+excerpt: "En 1734, Benito Jerónimo Feijoo publicó un relato extraordinario: un joven desaparecido en la ría de Bilbao habría reaparecido años después en Cádiz. Esto es lo que cuentan sus fuentes y lo que la leyenda añadió con el tiempo."
 # COMPONENTE: DISTRIBUCIÓN GEOGRÁFICA
-leyendaHeader: "// Presencia documentada — Hombre Pez de Liérganes"
+leyendaTitle: "Leyendas — recorrido histórico"
+leyendaHeader: "// Lugares mencionados en el relato de Feijoo"
 leyendaRegions:
   - dot: "dot-high"
     name: "Liérganes, Cantabria (España)"
-    variant: "Origen del caso. Desaparición de Francisco de la Vega Casar en el río Miera en 1674."
+    variant: "Lugar de origen atribuido a Francisco de la Vega y destino de su regreso según la relación publicada por Feijoo."
   - dot: "dot-mid"
-    name: "Bahía de Cádiz (España)"
-    variant: "Punto de reaparición años después. Testimonios de pescadores y marineros que documentó Feijoo."
+    name: "Ría de Bilbao (España)"
+    variant: "Lugar donde, según la relación de Feijoo, Francisco desapareció en 1674."
   - dot: "dot-low"
-    name: "Kentucky (EE. UU.), Escocia y Filipinas"
-    variant: "Leyendas paralelas de hombres-anfibio sin conexión histórica directa con el caso cántabro."
-tags: ["Cantabria", "España", "CasoDocumentado", "SigloXVIII"]
+    name: "Bahía de Cádiz (España)"
+    variant: "Lugar donde, según la misma relación, unos pescadores encontraron a un joven en 1679."
+leyendaLegend:
+  - dot: dot-high
+    label: Origen y regreso
+  - dot: dot-mid
+    label: Desaparición según Feijoo
+  - dot: dot-low
+    label: Hallazgo según Feijoo
+tags: ["Cantabria", "España", "Leyendas", "Folklore", "SigloXVIII"]
 ---
 
-##
+## Una historia que llegó hasta Feijoo
 
-Hay leyendas que se sostienen en el boca a boca y otras que, por algún motivo, terminan sobre la mesa de un ilustrado. El Hombre Pez de Liérganes pertenece a este segundo grupo: un caso tan extendido en su época que ni siquiera el racionalismo del siglo XVIII pudo ignorarlo del todo.
+En el siglo XVIII, una historia nacida en las montañas de Cantabria llegó a la mesa de un fraile benedictino. Hablaba de un muchacho perdido en el agua y de un regreso tan improbable que parecía exigir una explicación. Benito Jerónimo Feijoo no fue testigo de los hechos: reunió informes de otras personas y los examinó en el *Teatro crítico universal*.
+
+Su relato conserva algo más inquietante que una respuesta definitiva: la distancia entre lo que sus informantes aseguraban y lo que hoy podemos comprobar.
 
 <div class="exp-box exp-box--leyenda">
-  <div class="exp-box-label">// Primer registro documentado</div>
-  <p>Fuente más antigua: recogido por el fraile benedictino <strong>Benito Jerónimo Feijoo</strong> en su obra <strong>Teatro Crítico Universal</strong> (s. XVIII), a partir de testimonios directos de vecinos de Liérganes y Cádiz. Uno de los pocos casos de metamorfosis paranormal investigado por una autoridad ilustrada de su tiempo.</p>
+  <div class="exp-box-label">// Lo que dejó escrito Feijoo</div>
+  <p>En el tomo VI del <strong>Teatro crítico universal</strong> (1734), Feijoo publicó el discurso «Examen filosófico de un peregrino suceso de estos tiempos». Explicó que al principio no había creído la noticia y que después pidió información a conocidos y recibió relaciones de terceros. Es un registro histórico de la leyenda y de los testimonios que le llegaron; no una comprobación independiente de una metamorfosis paranormal.</p>
 </div>
 
-Lo insólito del expediente no es solo la historia en sí, sino quién decidió tomársela en serio.
+## La desaparición en la ría de Bilbao
 
-## El joven que se sumergió en el Miera y no volvió
+La relación que Feijoo reproduce sitúa a Francisco de la Vega en Bilbao. Su madre, María del Casar, lo habría enviado allí para aprender el oficio de carpintero. En 1674, la víspera de San Juan, fue a bañarse a la ría con otros jóvenes. Según el relato, nadó aguas abajo y no volvió; sus compañeros creyeron que se había ahogado.
 
-Liérganes, Cantabria, 1674. Francisco de la Vega Casar era un joven conocido en el pueblo por una habilidad que rozaba lo sobrehumano: nadaba durante horas, sumergiéndose en el río Miera hasta distancias que nadie más se atrevía a cubrir.
-
-Un día se metió en el agua y no salió. Sus vecinos rastrearon la orilla, avisaron a la familia, dieron la búsqueda por perdida. No había cuerpo, no había explicación. Solo un nombre que, con el tiempo, empezó a pronunciarse en pasado.
+Hay una variante conocida: algunas versiones sitúan la desaparición en el río Miera, junto a Liérganes. Pero no es la ubicación que ofrece Feijoo, cuya relación dice expresamente que ocurrió en la ría de Bilbao. La propia Universidad de Cantabria recoge ambas versiones.
 
 <figure class="post-internal-image">
-  <img src="/img/content/rio-miera-lierganes.jpg" alt="Río Miera a su paso por Liérganes" />
-  <figcaption>El tramo del río Miera donde Francisco desapareció en 1674, en una zona que hoy sigue siendo punto de peregrinación para curiosos del caso.</figcaption>
+  <img src="/img/content/rio-miera-lierganes.jpg" alt="El río Miera a su paso por Liérganes, asociado a una de las versiones posteriores de la leyenda." />
+  <figcaption>El río Miera forma parte de algunas versiones locales. En la relación publicada por Feijoo, Francisco desapareció en la ría de Bilbao.</figcaption>
 </figure>
 
-## El regreso en Cádiz: una criatura entre dos mundos
+## Cádiz, cinco años después
 
-Años más tarde —las fuentes varían entre 1679 y 1680—, unos pescadores de la bahía de Cádiz capturaron algo que al principio tomaron por un animal desconocido. Tenía forma humana, pero la piel cubierta de escamas, membranas entre los dedos de manos y pies, y una única palabra que repetía sin descanso cuando conseguía articular sonido: "Liérganes".
+En 1679, continúa la relación, unos pescadores de la bahía de Cádiz vieron una figura que nadaba y se sumergía cuando intentaban acercarse. La atrajeron con pedazos de pan y la capturaron con redes. Feijoo cuenta que en tierra la encontraron humana en su forma y que, tras permanecer en silencio, pronunció «Liérganes».
 
-> "No hablaba como nosotros, pero tampoco callaba del todo. Repetía ese nombre de pueblo una y otra vez, como quien se aferra a lo único que le queda de sí mismo."
+La palabra permitió enlazar la aparición con la desaparición del joven cántabro. Las noticias llegaron a Domingo de la Cantolla, natural de Liérganes, y después a sus parientes. En 1680, el fraile franciscano Juan Rosende habría acompañado al muchacho de vuelta. La relación dice que la madre y sus hermanos lo reconocieron al llegar a casa.
 
-La noticia llegó hasta Cantabria. Cuando la familia de Francisco lo vio, lo reconoció. Volvía a casa, aunque ya no del todo como se había ido.
+Es una secuencia extraordinaria, pero su condición importa: Feijoo la publicó a partir de informes transmitidos por otras personas. No estuvo en Cádiz ni presenció el reconocimiento familiar.
 
-### Ecos de otras aguas: hombres-pez en el mundo
+### ¿Escamas o piel áspera?
 
-Aunque el caso de Liérganes es único por su documentación y su marco temporal concreto, la figura del hombre-anfibio aparece de forma independiente en otras tradiciones, sin relación histórica directa entre ellas:
+La imagen del Hombre Pez se ha fijado en torno a un cuerpo cubierto de escamas. El propio Feijoo conserva versiones discrepantes: la relación que atribuye a los hermanos niega que Francisco las tuviera; otros informantes dijeron haber visto algunas al llegar a Liérganes o describieron su piel como áspera. Feijoo intentó conciliar esas noticias con la posibilidad de que las escamas hubieran desaparecido o se confundieran con la textura de la piel.
 
-- **Kentucky, Estados Unidos**: el folclore afroamericano del sur recoge relatos de "fish-men" avistados en ríos y pantanos, figuras que sirven de advertencia a quienes nadan en aguas peligrosas.
-- **Escocia e Irlanda**: los _selkies_, criaturas capaces de transformarse de foca a humano y viceversa, comparten con el caso cántabro la idea de un cuerpo atrapado entre dos naturalezas.
-- **Filipinas**: existen mitos de espíritus acuáticos que "reclaman" a nadadores experimentados, arrastrándolos a un estado intermedio entre lo humano y lo que habita el agua.
+Por eso, las escamas pertenecen a los testimonios variables que rodean la historia, no a una descripción aceptada sin reservas. Las membranas entre los dedos, que aparecen en algunas narraciones actuales, no figuran en el pasaje de Feijoo consultado.
 
-Ningún historiador sostiene que estas leyendas se originen unas de otras. Lo que comparten es algo más simple: la idea de que el agua profunda cambia a quien se atreve a ir demasiado lejos en ella.
+## Los años en Liérganes y una última desaparición
 
-## El fin de una historia sin final: la segunda desaparición
+Según los informes que Feijoo reunió, Francisco permaneció unos nueve años en Liérganes. Apenas hablaba; a veces decía «tabaco», «pan» o «vino». También habría llevado recados entre localidades, incluso cruzando a nado la ría de Santander cuando no encontraba embarcación.
 
-Francisco —o lo que quedaba de Francisco— vivió varios años más en Liérganes. Los relatos de la época lo describen ayudando en tareas de pesca y transporte de troncos por el río, siempre distante, siempre a medio camino entre el vecino que fue y la criatura en la que se había convertido.
+Después desapareció de nuevo. Feijoo señala que nadie supo cómo ni dónde; una supuesta aparición posterior en Asturias, añade, carecía de fundamento. No dice que Francisco regresara al Miera ni que desapareciera en el mismo río de la primera escena.
 
-Y entonces, un día, volvió al agua. No regresó.
+El destino del joven queda abierto incluso dentro del relato. Ese vacío ha permitido que la leyenda siga respirando entre las aguas de Cantabria y Cádiz.
 
-No hay un segundo hallazgo, ni un segundo testimonio de pescadores extrañados. Solo el mismo río que se lo llevó la primera vez, cerrando un caso que ni el propio Feijoo, con toda su vocación de escéptico ilustrado, llegó a explicar del todo.
+## Lo que Feijoo creyó —y lo que no pudo demostrar
 
-<div class="video-responsive">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/9n2R5wQdABs?si=yXo6W21eI_ndZb_U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
+Feijoo consideró fiables los informes que había recibido y defendió la veracidad del caso en el sentido de que creía que había ocurrido algo extraordinario. Pero no concluyó que Francisco hubiera sufrido una metamorfosis sobrenatural. Rechazó la explicación de una maldición materna y dijo no encontrar una señal positiva de que el suceso fuera milagroso.
 
-Hoy, Liérganes conserva su leyenda casi como una segunda identidad: hay una estatua dedicada al Hombre Pez en el pueblo, y el caso sigue siendo, más de tres siglos después, uno de los pocos episodios paranormales españoles que llegó a pasar por el filtro de la razón ilustrada sin que nadie consiguiera desmontarlo del todo.
+En las páginas siguientes ensayó explicaciones filosóficas propias de su tiempo sobre la adaptación al agua y la capacidad de permanecer sumergido. Sus hipótesis no convierten la historia en un hecho demostrado; muestran cómo un autor del siglo XVIII intentó razonar ante testimonios que juzgaba dignos de crédito.
+
+Hoy, la estatua del Hombre Pez junto al Puente Mayor recuerda cuánto se ha arraigado la leyenda en Liérganes. La escultura pertenece al patrimonio local; la transformación del joven, en cambio, permanece en el terreno del relato y la interpretación.
+
+## Fuentes
+
+- Benito Jerónimo Feijoo, [*Teatro crítico universal*, tomo VI, Discurso VIII: «Examen filosófico de un peregrino suceso de estos tiempos»](https://www.filosofia.org/bjf/bjft608.htm), especialmente pp. 274–279 y 310–316 de la edición digital consultada. Feijoo publicó el tomo en 1734; el texto digital indica que sigue la edición de 1778.
+- M. A. Marcos Fernández, [«Los hombres peces en la literatura»](https://armada.defensa.gob.es/archivo/rgm/2015/05/cap04.pdf#page=2), *Revista General de Marina*, mayo de 2015, pp. 619–622. Reproduce el pasaje de Feijoo y contextualiza el motivo literario.
+- Universidad de Cantabria, [«El Hombre Pez»](https://web.unican.es/campuscultural/huellas/Paginas/LIERGANES/lierganes_hombre_pez.aspx). Recoge variantes de la leyenda y su dimensión patrimonial.
+- Ayuntamiento de Liérganes, [«Historia del Hombre Pez»](https://aytolierganes.com.es/el-hombre-pez-su-historia). Fuente patrimonial local para la versión municipal y la escultura.
