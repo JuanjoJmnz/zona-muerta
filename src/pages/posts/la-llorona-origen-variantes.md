@@ -11,6 +11,7 @@ thumbImg: "/img/thumbs/lloronna-thumb.jpg"
 duration: "11 min"
 excerpt: "Antes de ser un fantasma, fue una diosa. Antes de ser una advertencia para niños, fue un castigo para mujeres. Esta es la leyenda que cambia de nombre en cada frontera pero nunca deja de llorar."
 # COMPONENTE: DISTRIBUCIÓN GEOGRÁFICA
+leyendaTitle: "Leyendas — distribución de variantes"
 leyendaHeader: "// Presencia documentada — La Llorona"
 leyendaRegions:
   - dot: "dot-high"
@@ -31,6 +32,15 @@ leyendaRegions:
   - dot: "dot-low"
     name: "Irlanda (paralelismo, no variante directa)"
     variant: "La Banshee — grito que anuncia la muerte, sin relación genealógica"
+leyendaLegend:
+  - dot: dot-high
+    label: Núcleo de la Llorona
+  - dot: dot-mid
+    label: Variantes regionales afines
+  - dot: dot-low
+    label: Adaptación migrante
+  - dot: dot-low
+    label: Paralelismo sin vínculo directo
 tags: ["Llorona", "Folklore", "Latinoamérica", "Leyenda urbana"]
 ---
 
