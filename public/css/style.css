@@ -899,6 +899,8 @@ main {
    ARTÍCULO — HERO
    ===================== */
 .art-hero {
+  --text2: #8b8780;
+  --text3: #aaa49b;
   padding: 3.5rem 0 2rem;
   border-bottom: 1px solid var(--border);
 }
@@ -956,6 +958,8 @@ main {
 }
 
 .art-body {
+  --text2: #8b8780;
+  --text3: #aaa49b;
   max-width: 680px;
   padding: 0 0 5rem;
 }
@@ -1533,21 +1537,18 @@ video {
 
 .urbex-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.urbex-grid:has(> .urbex-field:nth-child(3):last-child) {
+  background: transparent;
 }
 
 .urbex-field {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-}
-
-.urbex-field:nth-child(even) {
-  border-right: none;
-}
-
-.urbex-field:nth-last-child(-n+2) {
-  border-bottom: none;
+  background: var(--bg);
 }
 
 .urbex-field-label {
@@ -1800,7 +1801,7 @@ video {
 
 .region-variant {
   font-size: 11px;
-  color: var(--text3);
+  color: #aaa49b;
   font-style: italic;
 }
 
@@ -1817,7 +1818,7 @@ video {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: var(--text3);
+  color: var(--text2);
 }
 
 /* Folklore variantes */
