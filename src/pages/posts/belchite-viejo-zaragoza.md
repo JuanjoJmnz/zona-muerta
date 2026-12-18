@@ -8,8 +8,8 @@ coordinates: "41.3007° N, 0.7475° O (coordenadas aproximadas del núcleo)"
 category: "Urbex"
 catClass: "cat-urbex"
 imgClass: "img-urbex"
-thumbImg: ""
-coverImg: ""
+thumbImg: "https://imgs.search.brave.com/j0ei27wKJki3lkFTOE1vLbTV-9a9WG3rkDb66KUglvo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bXVuZG9wYXJhcHNp/Y29sb2dpY28uY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDE1/LzEyL2JlbGNoaXRl/X2VzcGVjdHJhbC5q/cGc"
+coverImg: "https://imgs.search.brave.com/SqNrrvrMZ4ZvRnXWq0JTDiu7aZd2tGdwegUmnB95GvA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9lZHVh/cmRvc2FsYXMuZXMv/d3AtY29udGVudC91/cGxvYWRzLzIwMTgv/MDcvRFNDOTU0NS5q/cGc"
 excerpt: "En Belchite Viejo, un guía oyó pasos bajo San Martín y una visitante vio a un hombre alto; otras historias hablan de una sombra en la torre."
 # COMPONENTE: BRIEFING DE ENTRADA
 urbexStatus: "status-open"
@@ -59,4 +59,3 @@ El recinto no es de libre acceso: se visita con guía y entrada. El Ayuntamiento
 El acceso guiado permite recorrer el espacio, pero no autoriza a separarse del grupo ni a entrar en zonas cerradas o inestables. Las coordenadas del briefing sitúan el núcleo histórico, no la entrada; el punto de encuentro es el que indique la organización.
 
 Cuando termina la visita, Belchite queda atrás con sus torres recortadas contra la noche. Pero el guía sigue contando que alguien vio a un hombre detrás de él. En las grabaciones, una voz parece pedir que Iván se marche. Y en la entrada permanece el aviso que el explorador solo reparó al salir. ¿Qué ocurre en Belchite cuando el grupo se aleja y las calles vuelven a quedarse vacías?
-
