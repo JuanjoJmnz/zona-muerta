@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import AmbientPlayer from "../components/AmbientPlayer.astro";
 // 1. Leer todos los archivos Markdown de la carpeta posts
 const postsGlob = import.meta.glob("./posts/*.md", { eager: true });
 
@@ -232,6 +233,7 @@ const archiveGroups = allPosts.reduce(
           </section>
 
           <aside class="sidebar">
+            <AmbientPlayer />
             <div class="sidebar-block">
               <div class="sidebar-title">SOBRE ZONA MUERTA</div>
               <p class="sidebar-text">

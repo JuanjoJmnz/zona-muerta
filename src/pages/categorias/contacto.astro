@@ -1,4 +1,6 @@
 ---
+import AmbientPlayer from "../../components/AmbientPlayer.astro";
+
 // Importamos los posts de la carpeta posts para mantener la barra lateral viva
 const postsGlob = import.meta.glob("../posts/*.md", { eager: true });
 
@@ -173,6 +175,7 @@ const categoriesCount = {
           </section>
 
           <aside class="sidebar">
+            <AmbientPlayer />
             <div class="sidebar-block">
               <div class="sidebar-title">SOBRE ZONA MUERTA</div>
               <p class="sidebar-text">

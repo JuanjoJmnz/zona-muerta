@@ -1,5 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import AmbientPlayer from '../components/AmbientPlayer.astro';
 
 // Extraemos las propiedades de forma flexible
 const { frontmatter, title: customTitle } = Astro.props;
@@ -582,6 +583,7 @@ const { pathname } = Astro.url;
             <slot />
           </div>
           <aside class="sidebar" style="padding-top:0.5rem;">
+            <AmbientPlayer />
             <div class="sidebar-block">
               <div class="sidebar-title">SOBRE ZONA MUERTA</div>
               <p class="sidebar-text">

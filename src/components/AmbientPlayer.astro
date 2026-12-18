@@ -1,0 +1,422 @@
+---
+// Estas pistas son provisionales y deben sustituirse cuando estén disponibles los MP3 reales.
+const tracks = [
+  // MP3 (ligeros)
+  {
+    title: "Dark USR",
+    src: "https://archive.org/download/ambcol_dark/01._dark-usr.mp3",
+  },
+  {
+    title: "Unseen",
+    src: "https://archive.org/download/ambcol_dark/02._dark-aka_unseen-gregg_plummer.mp3",
+  },
+  {
+    title: "Rifts Form Upon the Earth",
+    src: "https://archive.org/download/ambcol_dark/03._dark-aka-rifts_form_upon_the_earth-muchael_meara.mp3",
+  },
+  {
+    title: "Umbra",
+    src: "https://archive.org/download/ambcol_dark/04._dark-aka_umbra-altus.mp3",
+  },
+  {
+    title: "Jujigen",
+    src: "https://archive.org/download/ambcol_dark/05._dark-jujigen.mp3",
+  },
+  {
+    title: "Modulater ESP",
+    src: "https://archive.org/download/ambcol_dark/06._dark-modulater_esp.mp3",
+  },
+  {
+    title: "Sonoprint",
+    src: "https://archive.org/download/ambcol_dark/07._dark-sonoprint.mp3",
+  },
+  {
+    title: "The Storm",
+    src: "https://archive.org/download/ambcol_dark/08_dark-aka_the_storm-tofuik.mp3",
+  },
+  {
+    title: "Steve the Keys",
+    src: "https://archive.org/download/ambcol_dark/09._dark-steve_the_keys.mp3",
+  },
+  {
+    title: "Wave Motion",
+    src: "https://archive.org/download/ambcol_dark/10._dark-aka_wave_motion-palancar.mp3",
+  },
+  {
+    title: "Release the Night",
+    src: "https://archive.org/download/ambcol_dark/11._dark-aka_release_the_night-tf-drone.mp3",
+  },
+
+  // WAV (pesados)
+  {
+    title: "Crime",
+    src: "https://archive.org/download/darkambient_201908/Crime.wav",
+  },
+  {
+    title: "Dark Ambient Texture",
+    src: "https://archive.org/download/darkambient_201908/Dark%20Ambient%20Texture.wav",
+  },
+  {
+    title: "Documentary Dark",
+    src: "https://archive.org/download/darkambient_201908/Documentary%20Dark.wav",
+  },
+  {
+    title: "Funeral Piano",
+    src: "https://archive.org/download/darkambient_201908/Funeral%20Piano.wav",
+  },
+  {
+    title: "Gloomy",
+    src: "https://archive.org/download/darkambient_201908/Gloomy.wav",
+  },
+  {
+    title: "Long Thriller Theme",
+    src: "https://archive.org/download/darkambient_201908/Long%20Thriller%20Theme.wav",
+  },
+  {
+    title: "Night",
+    src: "https://archive.org/download/darkambient_201908/Night.wav",
+  },
+  {
+    title: "Nightmare",
+    src: "https://archive.org/download/darkambient_201908/Nightmare.wav",
+  },
+  {
+    title: "Nightmares",
+    src: "https://archive.org/download/darkambient_201908/Nightmares.wav",
+  },
+  {
+    title: "Scary Forest",
+    src: "https://archive.org/download/darkambient_201908/Scary%20Forest.wav",
+  },
+  {
+    title: "Suspense Piano Loop",
+    src: "https://archive.org/download/darkambient_201908/Suspense%20Piano%20Loop.wav",
+  },
+  {
+    title: "Suspense Piano",
+    src: "https://archive.org/download/darkambient_201908/Suspense%20Piano.wav",
+  },
+  {
+    title: "Twilight Piano",
+    src: "https://archive.org/download/darkambient_201908/Twilight%20Piano.wav",
+  },
+  {
+    title: "Universal Pain",
+    src: "https://archive.org/download/darkambient_201908/Universal%20Pain.wav",
+  },
+  {
+    title: "Valhalla",
+    src: "https://archive.org/download/darkambient_201908/Valhalla.wav",
+  },
+  {
+    title: "Wizard Place",
+    src: "https://archive.org/download/darkambient_201908/Wizard%20Place.wav",
+  },
+
+  // FLAC (muy pesados)
+  {
+    title: "Scary Songs: Intro",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2001%20intro.flac",
+  },
+  {
+    title: "Scary Songs: Track 1",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2002%20track%201.flac",
+  },
+  {
+    title: "Scary Songs: Track 2",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2003%20track%202.flac",
+  },
+  {
+    title: "Scary Songs: Track 3",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2004%20track%203.flac",
+  },
+  {
+    title: "Scary Songs: Track 4",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2005%20track%204.flac",
+  },
+  {
+    title: "Scary Songs: Track 5",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2006%20track%205.flac",
+  },
+  {
+    title: "Scary Songs: Interlude",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2007%20interlude.flac",
+  },
+  {
+    title: "Scary Songs: Track 6",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2008%20track%206.flac",
+  },
+  {
+    title: "Scary Songs: Track 7",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2009%20track%207.flac",
+  },
+  {
+    title: "Scary Songs: Track 8",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2010%20track%208.flac",
+  },
+  {
+    title: "Scary Songs: Track 9",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2011%20track%209.flac",
+  },
+  {
+    title: "Scary Songs: Track 10",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2012%20track%2010.flac",
+  },
+  {
+    title: "Scary Songs: Outro",
+    src: "https://archive.org/download/scary-songs-to-listen-in-the-dark-wvr8nv/S%CD%A2I%CC%A2X6%CD%A16%CC%80%20-%20Scary%20Songs%20to%20Listen%20in%20the-Dark%20-%2013%20outro.flac",
+  },
+];
+---
+
+{
+  tracks.length > 0 && (
+    <div class="sidebar-block zm-player" data-tracks={JSON.stringify(tracks)}>
+      <div class="sidebar-title">AMBIENTE SONORO</div>
+      <span class="zm-player__title" data-title aria-live="polite" />
+      <div class="zm-player__controls">
+        <button type="button" data-prev aria-label="Pista anterior">
+          ⏮
+        </button>
+        <button type="button" data-play aria-label="Reproducir">
+          ▶
+        </button>
+        <button type="button" data-next aria-label="Pista siguiente">
+          ⏭
+        </button>
+        <input
+          type="range"
+          data-seek
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Posición de la pista"
+        />
+      </div>
+      <label class="zm-player__volume">
+        <span>Volumen</span>
+        <input
+          type="range"
+          data-vol
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.4"
+          aria-label="Volumen de la música ambiental"
+        />
+      </label>
+      <audio preload="none" />
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>(".zm-player");
+
+  if (root) {
+    const tracks: { title: string; src: string }[] = JSON.parse(
+      root.dataset.tracks ?? "[]",
+    );
+    const audio = root.querySelector<HTMLAudioElement>("audio");
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-play]");
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-prev]");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-next]");
+    const seek = root.querySelector<HTMLInputElement>("[data-seek]");
+    const vol = root.querySelector<HTMLInputElement>("[data-vol]");
+    const title = root.querySelector<HTMLElement>("[data-title]");
+
+    if (
+      tracks.length > 0 &&
+      audio &&
+      playBtn &&
+      prevBtn &&
+      nextBtn &&
+      seek &&
+      vol &&
+      title
+    ) {
+      let index = 0;
+      let seeking = false;
+
+      let savedVolume: string | null = null;
+      try {
+        savedVolume = localStorage.getItem("zm-volume");
+      } catch {
+        // El reproductor sigue funcionando aunque el navegador bloquee localStorage.
+      }
+
+      const parsedVolume = savedVolume === null ? 0.4 : Number(savedVolume);
+      audio.volume = Number.isFinite(parsedVolume)
+        ? Math.min(1, Math.max(0, parsedVolume))
+        : 0.4;
+      vol.value = String(audio.volume);
+
+      function loadTrack(nextIndex: number) {
+        index = (nextIndex + tracks.length) % tracks.length;
+        audio.pause();
+        audio.src = tracks[index].src;
+        title.textContent = tracks[index].title;
+        seek.value = "0";
+      }
+
+      function playTrack() {
+        void audio.play().catch(() => {
+          // La reproducción puede fallar por una política del navegador o una pista no disponible.
+        });
+      }
+
+      loadTrack(0);
+
+      playBtn.addEventListener("click", () => {
+        if (audio.paused) playTrack();
+        else audio.pause();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const wasPlaying = !audio.paused;
+        loadTrack(index + 1);
+        if (wasPlaying) playTrack();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        const wasPlaying = !audio.paused;
+        loadTrack(index - 1);
+        if (wasPlaying) playTrack();
+      });
+
+      audio.addEventListener("play", () => {
+        playBtn.textContent = "⏸";
+        playBtn.setAttribute("aria-label", "Pausar");
+      });
+
+      audio.addEventListener("pause", () => {
+        playBtn.textContent = "▶";
+        playBtn.setAttribute("aria-label", "Reproducir");
+      });
+
+      audio.addEventListener("ended", () => {
+        loadTrack(index + 1);
+        playTrack();
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (!seeking && Number.isFinite(audio.duration) && audio.duration > 0) {
+          seek.value = String((audio.currentTime / audio.duration) * 100);
+        }
+      });
+
+      seek.addEventListener("pointerdown", () => {
+        seeking = true;
+      });
+      window.addEventListener("pointerup", () => {
+        seeking = false;
+      });
+      seek.addEventListener("change", () => {
+        seeking = false;
+      });
+      seek.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+        }
+      });
+
+      vol.addEventListener("input", () => {
+        audio.volume = Number(vol.value);
+        try {
+          localStorage.setItem("zm-volume", vol.value);
+        } catch {
+          // El cambio de volumen se aplica aunque no se pueda guardar.
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .zm-player {
+    color: var(--text2, #7a7670);
+    font-family: var(--font-mono, monospace);
+  }
+
+  .zm-player__title {
+    display: block;
+    margin: -0.35rem 0 0.8rem;
+    overflow: hidden;
+    color: var(--text, #ddd8d0);
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .zm-player__controls,
+  .zm-player__volume {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .zm-player__controls {
+    display: flex;
+    width: 100%;
+  }
+
+  .zm-player__controls button {
+    display: inline-flex;
+    flex: 0 0 1.8rem;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    border: 1px solid var(--border2, rgba(255, 255, 255, 0.13));
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .zm-player__controls button:hover,
+  .zm-player__controls button:focus-visible {
+    border-color: var(--red, #c0392b);
+    color: var(--red, #c0392b);
+  }
+
+  .zm-player__controls button:focus-visible,
+  .zm-player input:focus-visible {
+    outline: 1px solid var(--red, #c0392b);
+    outline-offset: 2px;
+  }
+
+  .zm-player__controls [data-seek] {
+    flex: 1 1 auto;
+    min-width: 3rem;
+  }
+
+  .zm-player input[type="range"] {
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--red, #c0392b);
+    cursor: pointer;
+  }
+
+  .zm-player__volume {
+    margin-top: 0.75rem;
+    color: var(--text2, #7a7670);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .zm-player__volume input {
+    flex: 1 1 auto;
+    max-width: 8rem;
+  }
+
+  .zm-player audio {
+    display: none;
+  }
+</style>
