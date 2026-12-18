@@ -664,13 +664,23 @@ const { pathname } = Astro.url;
               <p class="sidebar-text">
                 Artículos nuevos directo a tu correo. Sin spam.
               </p>
-              <form class="sub-form">
+              <form onsubmit="handleSub(event)" class="sub-form">
+                <input
+                  type="text"
+                  name="name"
+                  autocomplete="given-name"
+                  maxlength="40"
+                  placeholder="Nombre en el expediente (opcional)"
+                  class="sub-input"
+                />
                 <input
                   type="email"
+                  name="email"
                   placeholder="tu@email.com"
                   class="sub-input"
                   required
                 />
+                <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
                 <button type="submit" class="sub-btn">Suscribirse</button>
               </form>
             </div>

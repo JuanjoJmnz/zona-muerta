@@ -180,8 +180,12 @@ if ('IntersectionObserver' in window) {
 window.handleSub = async function(e) {
   e.preventDefault();
   const btn = e.target.querySelector('button');
-  const inp = e.target.querySelector('input');
-  const email = inp.value;
+  const emailInput = e.target.querySelector('[name="email"]');
+  const nameInput = e.target.querySelector('[name="name"]');
+  const websiteInput = e.target.querySelector('[name="website"]');
+  const email = emailInput.value;
+  const name = nameInput ? nameInput.value : '';
+  const website = websiteInput ? websiteInput.value : '';
 
   btn.textContent = 'Enviando...';
   btn.disabled = true;
@@ -191,7 +195,7 @@ window.handleSub = async function(e) {
     const response = await fetch('/api/subscribe.json', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email })
+      body: JSON.stringify({ email: email, name: name, website: website })
     });
 
     const data = await response.json();
@@ -199,7 +203,8 @@ window.handleSub = async function(e) {
     if (response.ok) {
       btn.textContent = '✓ Transmisión Establecida';
       btn.style.background = '#c0392b'; // Rojo Zona Muerta
-      inp.value = '';
+      emailInput.value = '';
+      if (nameInput) nameInput.value = '';
     } else {
       btn.textContent = data.message || 'Error';
       btn.style.background = '#7f8c8d';
