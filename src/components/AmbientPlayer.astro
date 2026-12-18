@@ -218,13 +218,13 @@ const tracks = [
     const tracks: { title: string; src: string }[] = JSON.parse(
       root.dataset.tracks ?? "[]",
     );
-    const audio = root.querySelector<HTMLAudioElement>("audio");
-    const playBtn = root.querySelector<HTMLButtonElement>("[data-play]");
-    const prevBtn = root.querySelector<HTMLButtonElement>("[data-prev]");
-    const nextBtn = root.querySelector<HTMLButtonElement>("[data-next]");
-    const seek = root.querySelector<HTMLInputElement>("[data-seek]");
-    const vol = root.querySelector<HTMLInputElement>("[data-vol]");
-    const title = root.querySelector<HTMLElement>("[data-title]");
+    const audio = root.querySelector<HTMLAudioElement>("audio")!;
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-play]")!;
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const seek = root.querySelector<HTMLInputElement>("[data-seek]")!;
+    const vol = root.querySelector<HTMLInputElement>("[data-vol]")!;
+    const title = root.querySelector<HTMLElement>("[data-title]")!;
 
     if (
       tracks.length > 0 &&
@@ -261,9 +261,7 @@ const tracks = [
       }
 
       function playTrack() {
-        void audio.play().catch(() => {
-          // La reproducción puede fallar por una política del navegador o una pista no disponible.
-        });
+        void audio.play().catch(() => {});
       }
 
       loadTrack(0);
