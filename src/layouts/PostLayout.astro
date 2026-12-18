@@ -140,6 +140,7 @@ const { pathname } = Astro.url;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{finalPost.title} — Zona Muerta</title>
+    <link rel="alternate" type="application/rss+xml" title="Zona Muerta" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&family=Oswald:wght@300;400;600;700&family=Special+Elite&display=swap"
@@ -664,15 +665,7 @@ const { pathname } = Astro.url;
               <p class="sidebar-text">
                 Artículos nuevos directo a tu correo. Sin spam.
               </p>
-              <form onsubmit="handleSub(event)" class="sub-form">
-                <input
-                  type="text"
-                  name="name"
-                  autocomplete="given-name"
-                  maxlength="40"
-                  placeholder="Nombre en el expediente (opcional)"
-                  class="sub-input"
-                />
+              <form action="https://api.follow.it/subscription-form/L2pYa21SVGI1ZGRwYkZiRUhMeXdac0Q5bmttMFBBT2ZiK3NvbXR0Vzg2NVl6cW53TzlvbjZhMXg4SVZSQ3pvRDlhVlhPaks1aTJWZE9uU1pTbGRJeWdVZEVxak5zK2hQZ0FaK1VnT08ybnlVYVpmKzNvcDhZS2loVFJoTWVrajN8M0hNdkd2MUpKRjk0RE9YRExld3NOazF2azhMdytiWUtDcEQzRDArYVBrdz0=/8" method="post" target="_blank" rel="noopener" class="sub-form">
                 <input
                   type="email"
                   name="email"
@@ -680,7 +673,6 @@ const { pathname } = Astro.url;
                   class="sub-input"
                   required
                 />
-                <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
                 <button type="submit" class="sub-btn">Suscribirse</button>
               </form>
             </div>

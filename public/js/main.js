@@ -174,54 +174,6 @@ if ('IntersectionObserver' in window) {
 }
 
 
-/* =====================
-   NEWSLETTER SIDEBAR (A TRAVÉS DE NUESTRA API)
-   ===================== */
-window.handleSub = async function(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('button');
-  const emailInput = e.target.querySelector('[name="email"]');
-  const nameInput = e.target.querySelector('[name="name"]');
-  const websiteInput = e.target.querySelector('[name="website"]');
-  const email = emailInput.value;
-  const name = nameInput ? nameInput.value : '';
-  const website = websiteInput ? websiteInput.value : '';
-
-  btn.textContent = 'Enviando...';
-  btn.disabled = true;
-
-  try {
-    // Llamamos a nuestro propio archivo de Astro de forma segura
-    const response = await fetch('/api/subscribe.json', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, name: name, website: website })
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      btn.textContent = '✓ Transmisión Establecida';
-      btn.style.background = '#c0392b'; // Rojo Zona Muerta
-      emailInput.value = '';
-      if (nameInput) nameInput.value = '';
-    } else {
-      btn.textContent = data.message || 'Error';
-      btn.style.background = '#7f8c8d';
-    }
-  } catch (error) {
-    btn.textContent = 'Error de Red';
-    btn.style.background = '#7f8c8d';
-  }
-
-  setTimeout(() => {
-    btn.textContent = 'Suscribirse';
-    btn.style.background = '';
-    btn.disabled = false;
-  }, 4000);
-};
-
-
 /* Easter egg en consola */
 console.log('%c⊗ ZONA MUERTA', 'color:#c0392b;font-size:18px;font-family:monospace;font-weight:bold');
 console.log('%c// Si estás leyendo esto, ya es demasiado tarde.', 'color:#5a1a13;font-family:monospace;font-size:11px');
