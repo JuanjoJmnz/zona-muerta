@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/PostLayout.astro
 title: "El hilo perdido de /x/: La noche del Anónimo de Virginia"
-slug: "4chan-x-hilo-perdido-virginia"
+slug: "4chan-x-hilo-anonimo-virginia"
 date: "2026-07-01"
 category: "x"
 catClass: "cat-xchan"
