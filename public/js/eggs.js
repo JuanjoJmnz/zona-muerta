@@ -243,6 +243,16 @@
       }, 4000);
     }
 
+    function scheduleAmbientEyes(minDelay, maxDelay) {
+      const delay = minDelay + Math.random() * (maxDelay - minDelay);
+      setTimeout(() => {
+        if (!document.hidden) spawnEyes();
+        scheduleAmbientEyes(60000, 180000);
+      }, delay);
+    }
+
+    scheduleAmbientEyes(30000, 90000);
+
     window.addEventListener('keydown', (e) => {
       if (isEditableTarget(e.target)) return;
       if (e.key.length !== 1) return;

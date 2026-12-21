@@ -10,8 +10,7 @@ Blog construido con [Astro](https://astro.build), desplegado en [Vercel](https:/
 
 ## Stack
 
-- **Framework:** Astro, con el adaptador de Vercel (`@astrojs/vercel`) — el sitio es mayormente estático, pero `/api/subscribe.json.ts` necesita `export const prerender = false` para ejecutarse en servidor (no se puede generar como HTML fijo)
-- **Newsletter:** [Buttondown](https://buttondown.email), vía su API REST desde el endpoint de Astro
+- **Framework:** Astro, con el adaptador de Vercel (`@astrojs/vercel`)
 - **Contenido:** Markdown (`.md`) con frontmatter, vía `import.meta.glob`
 - **Hosting:** Vercel — cada `git push` a `main` despliega automáticamente
 - **Sin dependencias de UI externas** — CSS y JS escritos a mano, sin frameworks de componentes
@@ -22,7 +21,6 @@ Blog construido con [Astro](https://astro.build), desplegado en [Vercel](https:/
 ├── src
 │   ├── pages
 │   │   ├── api
-│   │   │   └── subscribe.json.ts   # Endpoint de suscripción al newsletter
 │   │   ├── archivo
 │   │   │   └── [date].astro        # Vista de posts agrupados por fecha
 │   │   ├── categorias
@@ -85,7 +83,6 @@ Categorías activas: `Urbex`, `Leyendas`, `Folklore`, `Videojuegos`, `/x/` (`cat
 | `/tags/[tag]` | `tags/[tag].astro` | Posts filtrados por tag |
 | `/archivo/[date]` | `archivo/[date].astro` | Posts agrupados por fecha |
 | `/buscar` | `buscar.astro` | Buscador en cliente sobre todos los posts |
-| `/api/subscribe` | `api/subscribe.json.ts` | Endpoint de suscripción al newsletter |
 
 Estas páginas comparten el mismo set de clases CSS que `index.astro`. Igual que con el buscador, si añades una página nueva que renderiza posts (listado, filtro, etc.), reutiliza `.post-row` / `.post-row-thumb` / `.post-cat` tal cual están en `style.css` en vez de definir estilos propios — es la causa más común de que algo se vea descuadrado.
 
@@ -107,7 +104,7 @@ Estas páginas comparten el mismo set de clases CSS que `index.astro`. Igual que
 | Konami code (↑↑↓↓←→←→) | Inversión de colores 3s | `vibes2.js` |
 | Tecla `F` | Mensaje "frecuencia sincronizada" | `vibes2.js` |
 
-Todos los listeners de teclado comprueban si el foco está en un campo de formulario (`input`, `textarea`, `select`, contenido editable) antes de actuar, para no interferir nunca con el buscador, el newsletter o el formulario de contacto.
+Todos los listeners de teclado comprueban si el foco está en un campo de formulario (`input`, `textarea`, `select`, contenido editable) antes de actuar, para no interferir nunca con el buscador o el formulario de contacto.
 
 ⚠️ **Orden de carga obligatorio** de los scripts (algunos dependen de funciones globales definidas por los anteriores, como `window.ZM_registerAnomaly`):
 
@@ -120,14 +117,6 @@ Todos los listeners de teclado comprueban si el foco está en un campo de formul
 <script src="/js/eggs.js"></script>
 ```
 
-## Variables de entorno
-
-| Variable | Para qué | Dónde se configura |
-|---|---|---|
-| `BUTTONDOWN_API_KEY` | Autenticación con la API de Buttondown para suscripciones | `.env` en local / Environment Variables en el dashboard de Vercel en producción |
-
-El endpoint `/api/subscribe.json.ts` recibe un POST con `{ email }`, lo registra en Buttondown, y devuelve un mensaje distinto según el resultado: éxito, correo ya suscrito, o error. Si Buttondown cambia el formato de su respuesta de error, revisar la comprobación de texto `'already subscribed'` en ese archivo.
-
 ## Desarrollo local
 
 ```bash
@@ -135,14 +124,9 @@ npm install
 npm run dev
 ```
 
-Para probar el formulario de newsletter en local, crea un archivo `.env` en la raíz con:
-```
-BUTTONDOWN_API_KEY=tu_clave_aqui
-```
-
 ## Deploy
 
-Cualquier push a la rama principal en GitHub dispara un build y deploy automático en Vercel. Recuerda configurar `BUTTONDOWN_API_KEY` en **Vercel → Project Settings → Environment Variables**; sin ella, el endpoint de suscripción fallará en producción aunque el resto del sitio funcione con normalidad.
+Cualquier push a la rama principal en GitHub dispara un build y deploy automático en Vercel.
 
 ## Contenido pendiente / calendario editorial
 

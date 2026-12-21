@@ -751,52 +751,6 @@ main {
   letter-spacing: 0.06em;
 }
 
-/* Newsletter sidebar */
-.sub-form {
-  margin-top: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.sub-input {
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  outline: none;
-  padding: 0.5rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text);
-  width: 100%;
-  transition: border-color 0.2s;
-}
-
-.sub-input:focus {
-  border-color: var(--text2);
-}
-
-.sub-input::placeholder {
-  color: var(--text3);
-}
-
-.sub-btn {
-  background: var(--red);
-  border: none;
-  color: #fff;
-  font-family: var(--font-disp);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  transition: background 0.2s;
-  align-self: flex-start;
-}
-
-.sub-btn:hover {
-  background: #a33020;
-}
-
 /* =====================
    FOOTER
    ===================== */

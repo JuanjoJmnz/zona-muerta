@@ -157,7 +157,7 @@
   }
 
   function init() {
-    document.querySelectorAll('.sub-input, .newsletter-input, input[type="email"]').forEach(attachDoubt);
+    document.querySelectorAll('input[type="email"]').forEach(attachDoubt);
   }
 
   if (document.readyState === 'loading') {
@@ -390,7 +390,7 @@
 
   window.addEventListener('keydown', (e) => {
     // No interferir nunca mientras el usuario escribe en un campo real
-    // (formulario de contacto, newsletter, buscador, cualquier input/textarea)
+    // (formulario de contacto, buscador, cualquier input/textarea)
     const tag = (e.target.tagName || '').toLowerCase();
     const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
     if (isEditable) return;
