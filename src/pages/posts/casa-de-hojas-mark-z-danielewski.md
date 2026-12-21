@@ -6,8 +6,8 @@ date: "2026-12-19"
 category: "Media"
 catClass: "cat-media"
 imgClass: "img-media"
-thumbImg: ""
-coverImg: ""
+thumbImg: "https://www.fabulantes.com/wp-content/uploads/2016/04/Casa_Hojas.jpg"
+coverImg: "https://www.duomoediciones.com/wp-content/uploads/2025/05/Contra_Casa_de_hojas-scaled-uai-1809x1809.jpg"
 duration: "8 min"
 excerpt: "Una casa más grande por dentro que por fuera, un documental que nadie puede encontrar y un libro que obliga al lector a perderse entre sus páginas."
 tags: ["Casa de hojas", "Mark Z. Danielewski", "Terror literario"]
@@ -17,11 +17,11 @@ La casa parece normal desde fuera. Tiene paredes, habitaciones y una puerta que 
 
 La diferencia es pequeña. Apenas unos centímetros. Lo suficiente para que la primera medición parezca un error. Luego aparece una puerta donde antes había una pared. Detrás, un corredor oscuro que no figura en ningún plano.
 
-En *Casa de hojas*, el horror no empieza con un monstruo. Empieza con una anomalía que nadie sabe medir.
+En _Casa de hojas_, el horror no empieza con un monstruo. Empieza con una anomalía que nadie sabe medir.
 
 ## Un documental que no existe
 
-Will Navidson es un fotoperiodista que se instala en una casa de Virginia con su familia. La historia de esa casa llega al lector como si alguien estuviera reconstruyendo un documental llamado *El expediente Navidson*: un registro de la vivienda, sus habitaciones imposibles y las exploraciones que tienen lugar en su interior.
+Will Navidson es un fotoperiodista que se instala en una casa de Virginia con su familia. La historia de esa casa llega al lector como si alguien estuviera reconstruyendo un documental llamado _El expediente Navidson_: un registro de la vivienda, sus habitaciones imposibles y las exploraciones que tienen lugar en su interior.
 
 Pero el documental no existe fuera de la novela. Lo que leemos es un manuscrito sobre ese supuesto metraje, anotado y comentado por Johnny Truant, un joven que asegura haber encontrado los papeles de un hombre llamado Zampanò.
 
