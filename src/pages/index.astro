@@ -4,10 +4,12 @@ import AmbientPlayer from "../components/AmbientPlayer.astro";
 // 1. Leer todos los archivos Markdown de la carpeta posts
 const postsGlob = import.meta.glob("./posts/*.md", { eager: true });
 
-const allPosts = Object.values(postsGlob).map((post: any) => ({
-  url: post.url,
-  frontmatter: post.frontmatter,
-}));
+const allPosts = Object.entries(postsGlob)
+  .filter(([path]) => !path.endsWith("moirai-desconocido-juzgado.md"))
+  .map(([, post]: [string, any]) => ({
+    url: post.url,
+    frontmatter: post.frontmatter,
+  }));
 
 // 2. Ordenar por fecha de manera segura con globalThis
 const sortedPosts = allPosts.sort((a, b) => {
@@ -19,7 +21,8 @@ const sortedPosts = allPosts.sort((a, b) => {
 
 // 3. Post destacado y lista normal para el diseño central
 const featuredPost = sortedPosts[0];
-const regularPosts = sortedPosts.slice(1);
+const regularPosts = sortedPosts.slice(1, 7);
+const pageCount = 1 + Math.ceil(Math.max(sortedPosts.length - 7, 0) / 7);
 
 // 4. Tomar las 3 entradas más recientes para la barra lateral
 const recentPosts = sortedPosts.slice(0, 3);
@@ -83,7 +86,12 @@ const archiveGroups = allPosts.reduce(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZONA MUERTA</title>
     <meta name="follow.it-verification-code" content="rPdXduyD3Ty0fqZGFBEx" />
-    <link rel="alternate" type="application/rss+xml" title="Zona Muerta" href="/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Zona Muerta"
+      href="/rss.xml"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&family=Oswald:wght@300;400;600;700&family=Special+Elite&display=swap"
@@ -234,6 +242,31 @@ const archiveGroups = allPosts.reduce(
             }
           </section>
 
+          {
+            pageCount > 1 && (
+              <nav class="pagination" aria-label="Paginación del archivo">
+                <span class="page-current" aria-current="page">
+                  1
+                </span>
+                {Array.from(
+                  { length: pageCount - 1 },
+                  (_, index) => index + 2,
+                ).map((page) => (
+                  <a
+                    class="page-link"
+                    href={`/pagina/${page}`}
+                    aria-label={`Página ${page}`}
+                  >
+                    {page}
+                  </a>
+                ))}
+                <a class="page-next" href="/pagina/2">
+                  Siguiente →
+                </a>
+              </nav>
+            )
+          }
+
           <aside class="sidebar">
             <AmbientPlayer />
             <div class="sidebar-block">
@@ -319,7 +352,13 @@ const archiveGroups = allPosts.reduce(
               <p class="sidebar-text">
                 Artículos nuevos directo a tu correo. Sin spam.
               </p>
-              <form action="https://api.follow.it/subscription-form/L2pYa21SVGI1ZGRwYkZiRUhMeXdac0Q5bmttMFBBT2ZiK3NvbXR0Vzg2NVl6cW53TzlvbjZhMXg4SVZSQ3pvRDlhVlhPaks1aTJWZE9uU1pTbGRJeWdVZEVxak5zK2hQZ0FaK1VnT08ybnlVYVpmKzNvcDhZS2loVFJoTWVrajN8M0hNdkd2MUpKRjk0RE9YRExld3NOazF2azhMdytiWUtDcEQzRDArYVBrdz0=/8" method="post" target="_blank" rel={"noopener" as any} class="sub-form">
+              <form
+                action="https://api.follow.it/subscription-form/L2pYa21SVGI1ZGRwYkZiRUhMeXdac0Q5bmttMFBBT2ZiK3NvbXR0Vzg2NVl6cW53TzlvbjZhMXg4SVZSQ3pvRDlhVlhPaks1aTJWZE9uU1pTbGRJeWdVZEVxak5zK2hQZ0FaK1VnT08ybnlVYVpmKzNvcDhZS2loVFJoTWVrajN8M0hNdkd2MUpKRjk0RE9YRExld3NOazF2azhMdytiWUtDcEQzRDArYVBrdz0=/8"
+                method="post"
+                target="_blank"
+                rel={"noopener" as any}
+                class="sub-form"
+              >
                 <input
                   type="email"
                   name="email"
