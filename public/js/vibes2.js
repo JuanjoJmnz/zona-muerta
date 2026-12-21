@@ -437,9 +437,9 @@
   }
 })();
 
-/* ==========================================================================
+/* =====================================================================
    10. EASTER EGG PARANORMAL: CÓDIGO sangre
-   ========================================================================== */
+   ===================================================================== */
 (function () {
   if (document.getElementById('zm-blood-style')) return;
 
@@ -447,203 +447,218 @@
   style.id = 'zm-blood-style';
   style.textContent = `
     .blood-container {
-      position: fixed;
-      inset: 0;
-      z-index: 9990;
-      pointer-events: none;
-      overflow: hidden;
+      position: fixed; inset: 0; z-index: 9990;
+      pointer-events: none; overflow: hidden;
+      transition: opacity 2.2s ease;
     }
-
-    .blood-container.fade-out {
-      opacity: 0;
-      transition: opacity 1.8s ease;
+    .blood-container::before {
+      content: ''; position: absolute; inset: 0;
+      box-shadow: inset 0 0 18vmax rgba(80, 0, 6, 0.55);
+      animation: zm-blood-vignette 1.8s ease-out both;
     }
-
-    .blood-drop {
-      position: absolute;
-      top: -40px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      animation-name: zm-drip;
-      animation-timing-function: cubic-bezier(0.94, 0, 0.86, 0.46);
-      animation-fill-mode: forwards;
+    .blood-container canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.93;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
     }
-
-    .blood-drop::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: -1.1em;
-      width: 0;
-      height: 0;
-      border-left: 0.5em solid transparent;
-      border-right: 0.5em solid transparent;
-      border-bottom: 1.5em solid currentColor;
-      transform: translateX(-50%);
-    }
-
-    .blood-ripple {
-      position: absolute;
-      opacity: 0;
-      width: 2px;
-      height: 1px;
-      border: currentColor 4px solid;
-      border-radius: 300px / 150px;
-      animation-name: zm-ripple;
-      animation-timing-function: ease-out;
-      animation-fill-mode: forwards;
-    }
-
-    .blood-particle {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    @keyframes zm-drip {
-      0%   { top: -40px; opacity: 1; }
-      92%  { opacity: 1; }
-      100% { top: var(--zm-fall-to); opacity: 0; }
-    }
-
-    @keyframes zm-ripple {
-      from { opacity: 0.8; width: 2px; height: 1px; border-width: 4px; }
-      to   { opacity: 0; width: 90px; height: 40px; border-width: 1px; }
-    }
+    .blood-container.fade-out { opacity: 0; }
+    @keyframes zm-blood-vignette { from { opacity: 0; } to { opacity: 1; } }
   `;
   document.head.appendChild(style);
 
+  const SECRET = 'sangre';
   let buffer = '';
   let isActive = false;
-  const SECRET = 'sangre';
 
   window.addEventListener('keydown', (e) => {
-    if (isActive) return;
-
+    if (isActive || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
-    const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
-    if (isEditable) return;
+    const isEditable = ['input', 'textarea', 'select'].includes(tag) || e.target.isContentEditable;
+    if (isEditable || e.key.length !== 1) return;
 
-    if (e.key.length === 1) {
-      buffer += e.key.toLowerCase();
-      buffer = buffer.slice(-SECRET.length);
-      if (buffer === SECRET) {
-        buffer = '';
-        isActive = true;
-        triggerBloodRain();
-      }
+    buffer = (buffer + e.key.toLowerCase()).slice(-SECRET.length);
+    if (buffer === SECRET) {
+      buffer = '';
+      isActive = true;
+      triggerBloodEffect();
     }
   });
 
-  function bloodColor(hue) {
-    return `hsl(${hue}, 78%, 38%)`;
-  }
+  const rand = (min, max) => min + Math.random() * (max - min);
 
-  function spawnParticles(container, x, y, hue) {
-    const count = 5;
-    for (let i = 0; i < count; i++) {
-      const p = document.createElement('div');
-      p.className = 'blood-particle';
-
-      const size = Math.random() * 5 + 3;
-      p.style.width  = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.left = `${x}px`;
-      p.style.top  = `${y}px`;
-      p.style.background = bloodColor(hue + (Math.random() * 8 - 4));
-
-      container.appendChild(p);
-
-      // Física parabólica: salen disparadas hacia los lados/arriba y caen
-      const angle = (Math.random() * 140 + 20) * (Math.PI / 180); // 20°–160°
-      const force = Math.random() * 55 + 25;
-      const vx = Math.cos(angle) * force;
-      const vy = -Math.sin(angle) * force;
-
-      p.animate(
-        [
-          { transform: 'translate(0,0) scale(1)', opacity: 1 },
-          { transform: `translate(${vx * 0.6}px, ${vy}px) scale(0.85)`, opacity: 1, offset: 0.35 },
-          { transform: `translate(${vx}px, ${vy * -0.15}px) scale(0.15)`, opacity: 0 }
-        ],
-        { duration: 450 + Math.random() * 250, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' }
-      );
-
-      setTimeout(() => p.remove(), 750);
-    }
-  }
-
-  function triggerBloodRain() {
+  function triggerBloodEffect() {
     const container = document.createElement('div');
     container.className = 'blood-container';
+    const canvas = document.createElement('canvas');
+    container.appendChild(canvas);
     document.body.appendChild(container);
 
-    const totalDrops = 666;
-    const vh = window.innerHeight;
-    const rainDuration = 3600; // ms que dura la "lluvia" generando gotas nuevas
-    let stop = false;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
 
-    function spawnDrop() {
-      if (stop) return;
+    const paint = ctx.createLinearGradient(0, 0, 0, H * 0.8);
+    paint.addColorStop(0, '#3a0004');
+    paint.addColorStop(0.35, '#6e040b');
+    paint.addColorStop(1, '#8f0a12');
 
-      const drop = document.createElement('div');
-      drop.className = 'blood-drop';
+    const count = Math.max(6, Math.min(16, Math.round(W / 100)));
+    const drips = Array.from({ length: count }, (_, i) => ({
+      x: ((i + rand(0.15, 0.85)) / count) * W,
+      w: rand(3, 8),
+      max: H * rand(0.15, 0.8),
+      len: 0,
+      delay: rand(0.2, 2),
+      speed: rand(70, 190),
+      phase: rand(0, 6.28),
+      drop: null,
+      canDrop: Math.random() < 0.55
+    }));
 
-      const left   = Math.random() * 100;
-      const size   = Math.random() * 10 + 12;       // 12–22px
-      const hue    = 350 + Math.random() * 15;
-      const fallTo = vh - 20 + Math.random() * 40;   // cae hasta cerca del fondo
-      const duration = Math.random() * 0.5 + 0.45;   // 0.45–0.95s, caída rápida real
+    const splats = Array.from({ length: 3 }, () => {
+      const x = Math.random() < 0.5 ? rand(0, W * 0.25) : rand(W * 0.75, W);
+      const y = rand(H * 0.15, H * 0.85);
+      const r = rand(9, 20);
+      const dots = [{ x, y, r }];
+      for (let i = 0; i < 18; i++) {
+        const a = rand(0, 6.28);
+        const d = rand(r * 0.8, r * 4);
+        dots.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: rand(1, r * 0.28) });
+      }
+      return { dots, at: rand(0.1, 1.4) };
+    });
 
-      drop.style.left = `${left}%`;
-      drop.style.width = `${size}px`;
-      drop.style.height = `${size}px`;
-      drop.style.fontSize = `${size}px`;            // el triángulo (en em) escala con esto
-      drop.style.color = bloodColor(hue);           // currentColor -> body+triángulo
-      drop.style.background = bloodColor(hue);
-      drop.style.setProperty('--zm-fall-to', `${fallTo}px`);
-      drop.style.animationDuration = `${duration}s`;
+    const seed = rand(0, 100);
 
-      container.appendChild(drop);
-
-      setTimeout(() => {
-        // Splash: anillo de impacto + partículas que saltan del punto de contacto
-        const ripple = document.createElement('div');
-        ripple.className = 'blood-ripple';
-        ripple.style.left = `${left}%`;
-        ripple.style.top  = `${fallTo}px`;
-        ripple.style.color = bloodColor(hue);
-        ripple.style.borderColor = bloodColor(hue);
-        ripple.style.animationDuration = '0.6s';
-        container.appendChild(ripple);
-
-        const impactX = (left / 100) * window.innerWidth;
-        spawnParticles(container, impactX, fallTo, hue);
-
-        drop.remove();
-        setTimeout(() => ripple.remove(), 650);
-      }, duration * 1000);
+    function circle(x, y, r) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // Generamos gotas a intervalos cortos durante rainDuration,
-    // así no aparecen todas a la vez ni se ve un patrón repetido.
-    const spawnInterval = setInterval(spawnDrop, rainDuration / totalDrops);
+    function drawPool(t) {
+      const grow = 1 - Math.pow(1 - Math.min(t / 1.4, 1), 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      for (let x = 0; x <= W + 4; x += 4) {
+        let y = 12 + 6 * Math.sin(x * 0.019 + seed) + 4 * Math.sin(x * 0.053 + seed * 2);
+        for (const d of drips) {
+          y += d.w * 2.6 * Math.exp(-Math.pow((x - d.x) / (d.w * 2.4), 2));
+        }
+        ctx.lineTo(x, y * grow);
+      }
+      ctx.lineTo(W, 0);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawDrip(d) {
+      if (d.len < 2) return;
+      const center = (y) => d.x + Math.sin(y * 0.025 + d.phase) * 2.5;
+      const half = (y) => d.w * (0.4 + 0.9 * Math.exp(-y / 40) + 0.25 * Math.pow(y / d.len, 4));
+
+      const left = [];
+      const right = [];
+      for (let y = 0; y < d.len; y += 5) {
+        left.push([center(y) - half(y), y]);
+        right.push([center(y) + half(y), y]);
+      }
+
+      ctx.beginPath();
+      [...left, ...right.reverse()].forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.closePath();
+      ctx.fill();
+
+      const tx = center(d.len);
+      const r = d.w * 0.95;
+      circle(tx, d.len, r);
+
+      // Brillo húmedo
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 150, 150, 0.22)';
+      ctx.lineWidth = Math.max(1, d.w * 0.18);
+      ctx.beginPath();
+      left.forEach(([x, y]) => ctx.lineTo(x + d.w * 0.3, y));
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 190, 190, 0.55)';
+      circle(tx - r * 0.35, d.len - r * 0.2, r * 0.2);
+      ctx.restore();
+    }
+
+    function drawDrop(p) {
+      const tail = Math.min(p.vy * 0.03, p.r * 4);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y - p.r - tail);
+      ctx.quadraticCurveTo(p.x + p.r, p.y - p.r * 0.6, p.x + p.r, p.y);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI);
+      ctx.quadraticCurveTo(p.x - p.r, p.y - p.r * 0.6, p.x, p.y - p.r - tail);
+      ctx.fill();
+    }
+
+    function update(t, dt) {
+      for (const d of drips) {
+        if (t < d.delay) continue;
+        // Avance a tirones, como un líquido real
+        const jerk = 0.15 + Math.pow(Math.max(0, Math.sin(t * 2.3 + d.phase)), 2);
+        const brake = Math.max(0.08, 1 - d.len / d.max);
+        d.len = Math.min(d.max, d.len + d.speed * jerk * brake * dt);
+
+        if (d.canDrop && d.len > d.max * 0.8) {
+          d.canDrop = false;
+          d.drop = { x: d.x + Math.sin(d.len * 0.025 + d.phase) * 2.5, y: d.len, vy: 40, r: d.w * 0.7 };
+        }
+        if (d.drop) {
+          d.drop.vy += 900 * dt;
+          d.drop.y += d.drop.vy * dt;
+          if (d.drop.y > H + 40) d.drop = null;
+        }
+      }
+    }
+
+    function render(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = paint;
+      drawPool(t);
+      for (const d of drips) {
+        drawDrip(d);
+        if (d.drop) drawDrop(d.drop);
+      }
+      ctx.fillStyle = '#5c0209';
+      for (const s of splats) {
+        if (t > s.at) s.dots.forEach((p) => circle(p.x, p.y, p.r));
+      }
+    }
+
+    let frame = 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      drips.forEach((d) => { d.len = d.max * 0.6; });
+      render(2);
+    } else {
+      let start = null;
+      let last = null;
+      const loop = (now) => {
+        if (start === null) start = last = now;
+        const t = (now - start) / 1000;
+        update(t, Math.min((now - last) / 1000, 0.05));
+        last = now;
+        render(t);
+        frame = requestAnimationFrame(loop);
+      };
+      frame = requestAnimationFrame(loop);
+    }
 
     if (window.ZM_registerAnomaly) window.ZM_registerAnomaly();
     if (window.ZM_unlockEgg) window.ZM_unlockEgg('sangre');
 
+    setTimeout(() => container.classList.add('fade-out'), 6500);
     setTimeout(() => {
-      stop = true;
-      clearInterval(spawnInterval);
-    }, rainDuration);
-
-    setTimeout(() => {
-      container.classList.add('fade-out');
-      setTimeout(() => {
-        container.remove();
-        isActive = false;
-      }, 1900);
-    }, rainDuration + 1200);
+      cancelAnimationFrame(frame);
+      container.remove();
+      isActive = false;
+    }, 8800);
   }
 })();
