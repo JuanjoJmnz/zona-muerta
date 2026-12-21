@@ -240,9 +240,7 @@ const archiveGroups = allPosts.reduce(
                 </>
               ))
             }
-          </section>
-
-          {
+            {
             pageCount > 1 && (
               <nav class="pagination" aria-label="Paginación del archivo">
                 <span class="page-current" aria-current="page">
@@ -265,7 +263,8 @@ const archiveGroups = allPosts.reduce(
                 </a>
               </nav>
             )
-          }
+            }
+          </section>
 
           <aside class="sidebar">
             <AmbientPlayer />
@@ -356,7 +355,6 @@ const archiveGroups = allPosts.reduce(
                 action="https://api.follow.it/subscription-form/L2pYa21SVGI1ZGRwYkZiRUhMeXdac0Q5bmttMFBBT2ZiK3NvbXR0Vzg2NVl6cW53TzlvbjZhMXg4SVZSQ3pvRDlhVlhPaks1aTJWZE9uU1pTbGRJeWdVZEVxak5zK2hQZ0FaK1VnT08ybnlVYVpmKzNvcDhZS2loVFJoTWVrajN8M0hNdkd2MUpKRjk0RE9YRExld3NOazF2azhMdytiWUtDcEQzRDArYVBrdz0=/8"
                 method="post"
                 target="_blank"
-                rel={"noopener" as any}
                 class="sub-form"
               >
                 <input
