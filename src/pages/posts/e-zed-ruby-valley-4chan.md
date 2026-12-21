@@ -2,7 +2,7 @@
 layout: ../../layouts/PostLayout.astro
 title: "E-Zed y la sombra de Ruby Valley: una búsqueda abierta en /x/"
 slug: "e-zed-ruby-valley-4chan"
-date: "2026-12-18"
+date: "2026-12-17"
 duration: "6 min"
 category: "x"
 catClass: "cat-xchan"

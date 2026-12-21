@@ -2,7 +2,7 @@
 layout: ../../layouts/PostLayout.astro
 title: "Belchite Viejo: la sombra de la torre y las voces de la guerra"
 slug: "belchite-viejo-zaragoza"
-date: "2026-12-17"
+date: "2026-12-19"
 duration: "9 min"
 coordinates: "41.3007° N, 0.7475° O (coordenadas aproximadas del núcleo)"
 category: "Urbex"

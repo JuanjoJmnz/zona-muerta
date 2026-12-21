@@ -2,7 +2,7 @@
 layout: ../../layouts/PostLayout.astro
 title: "Casa de hojas: el libro que convierte sus páginas en un laberinto"
 slug: "casa-de-hojas-mark-z-danielewski"
-date: "2026-12-19"
+date: "2026-12-18"
 category: "Media"
 catClass: "cat-media"
 imgClass: "img-media"
