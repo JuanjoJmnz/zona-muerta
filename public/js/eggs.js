@@ -65,11 +65,17 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 1s ease;
-      width: 140px;
+      width: min(140px, calc(100vw - 20px));
     }
     .zm-eyes.show { opacity: 0.35; }
+    .zm-eyes.appearance-hands { width: min(230px, calc(100vw - 20px)); }
+    .zm-eyes.appearance-hands.show { opacity: 0.2; }
+    .zm-eyes.appearance-face { width: min(150px, calc(100vw - 20px)); }
+    .zm-eyes.appearance-face.show { opacity: 0.24; }
     .zm-eyes img {
       width: 100%;
+      max-height: calc(100vh - 20px);
+      object-fit: contain;
       display: block;
       filter: drop-shadow(0 0 6px rgba(192,57,43,0.4));
     }
@@ -203,25 +209,64 @@
   (function () {
     let buf = '';
     const WORD = 'mirar';
+    const appearances = [
+      { src: '/img/eyes.png', type: 'eyes', chance: 0.6 },
+      {
+        src: encodeURI('/img/Manos fantasmales tras cristal neblinoso.png'),
+        type: 'hands',
+        chance: 0.25,
+      },
+      {
+        src: encodeURI('/img/Aparición espectral entre humo.png'),
+        type: 'face',
+        chance: 0.15,
+      },
+    ];
 
     function spawnEyes() {
+      const roll = Math.random();
+      const appearance = appearances.find((item, index) => {
+        const previousChance = appearances
+          .slice(0, index)
+          .reduce((total, previous) => total + previous.chance, 0);
+        return roll < previousChance + item.chance;
+      }) || appearances[0];
+
       const eyes = document.createElement('div');
-      eyes.className = 'zm-eyes';
-      eyes.innerHTML = `<img src="/img/eyes.png" alt="" />`;
+      eyes.className = `zm-eyes appearance-${appearance.type}`;
+      const image = document.createElement('img');
+      image.src = appearance.src;
+      image.alt = '';
+      eyes.appendChild(image);
 
       // Posición aleatoria, evitando los bordes extremos
-      const x = 10 + Math.random() * 75; // %
-      const y = 15 + Math.random() * 65; // %
       const scale = 0.8 + Math.random() * 0.5;
       const rotate = (Math.random() - 0.5) * 12; // ±6deg, sutil
 
-      eyes.style.left = `${x}vw`;
-      eyes.style.top  = `${y}vh`;
+      eyes.style.left = '0px';
+      eyes.style.top = '0px';
       eyes.style.transform = `scale(${scale.toFixed(2)}) rotate(${rotate.toFixed(1)}deg)`;
 
       document.body.appendChild(eyes);
 
-      requestAnimationFrame(() => eyes.classList.add('show'));
+      function positionEyes() {
+        const rect = eyes.getBoundingClientRect();
+        const margin = 10;
+        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+        const targetX = margin + Math.random() * (maxX - margin);
+        const targetY = margin + Math.random() * (maxY - margin);
+
+        eyes.style.left = `${targetX - rect.left}px`;
+        eyes.style.top = `${targetY - rect.top}px`;
+        requestAnimationFrame(() => eyes.classList.add('show'));
+      }
+
+      if (image.complete) {
+        positionEyes();
+      } else {
+        image.addEventListener('load', positionEyes, { once: true });
+      }
 
       // Si el ratón se acerca, desaparecen antes de tiempo
       function checkProximity(e) {
