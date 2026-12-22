@@ -2,15 +2,15 @@
 layout: ../../layouts/PostLayout.astro
 title: "La Tragantía: la voz que sale del Castillo de la Yedra"
 slug: "la-tragantia-cazorla"
-date: "2026-12-22"
-category: "Leyendas"
-catClass: "cat-leyenda"
-imgClass: "img-leyenda"
+date: "2026-12-23"
+category: "Folklore"
+catClass: "cat-folklore"
+imgClass: "img-folklore"
 thumbImg: "/img/thumbs/La Tragantía bajo la luna llena.png"
 coverImg: "/img/covers/Lamia bajo la luna ancestral.png"
 duration: "5 min"
 excerpt: "En Cazorla cuentan que, cada víspera de San Juan, una criatura canta desde las entrañas del Castillo de la Yedra. Quien la oye podría no ver amanecer."
-tags: ["La Tragantía", "Cazorla", "Jaén", "Leyendas de Andalucía"]
+tags: ["La Tragantía", "Cazorla", "Jaén", "Folklore de Andalucía"]
 ---
 
 ## La puerta que el rey mandó cerrar
