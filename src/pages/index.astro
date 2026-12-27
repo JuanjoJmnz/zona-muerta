@@ -4,9 +4,7 @@ import AmbientPlayer from "../components/AmbientPlayer.astro";
 // 1. Leer todos los archivos Markdown de la carpeta posts
 const postsGlob = import.meta.glob("./posts/*.md", { eager: true });
 
-const allPosts = Object.entries(postsGlob)
-  .filter(([path]) => !path.endsWith("moirai-desconocido-juzgado.md"))
-  .map(([, post]: [string, any]) => ({
+const allPosts = Object.entries(postsGlob).map(([, post]: [string, any]) => ({
     url: post.url,
     frontmatter: post.frontmatter,
   }));
