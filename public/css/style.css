@@ -434,7 +434,7 @@ main {
 .post-meta {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--text3);
+  color: #aaa49b;
   letter-spacing: 0.06em;
   display: flex;
   align-items: center;
@@ -442,7 +442,7 @@ main {
 }
 
 .sep {
-  color: var(--text3);
+  color: #aaa49b;
 }
 
 .featured-img-wrap {
@@ -659,7 +659,7 @@ main {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.18em;
-  color: var(--text3);
+  color: #aaa49b;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
@@ -746,7 +746,7 @@ main {
 .recent-date {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  color: var(--text3);
+  color: #aaa49b;
   margin-top: 3px;
   letter-spacing: 0.06em;
 }
@@ -1409,7 +1409,7 @@ video {
 }
 
 .post-duration {
-  color: var(--text3);
+  color: #aaa49b;
 }
 
 .post-card h2 {
@@ -1426,7 +1426,7 @@ video {
 }
 
 .post-date {
-  color: var(--text3);
+  color: #aaa49b;
   font-size: 0.85rem;
   font-family: var(--font-mono);
   margin-bottom: 0.8rem;
